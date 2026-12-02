@@ -279,6 +279,10 @@ h3 { font-size: clamp(24px, 2.6vw, 30px); margin-bottom: 12px; }
 .foot { background: var(--night); color: rgba(251, 239, 200, .7); padding: 56px 0 64px; text-align: center; font-size: 14px; }
 .foot .zh-mark { font: 400 56px/1 var(--f-brush); color: var(--cream); display: block; margin-bottom: 10px; }
 .foot .btns { justify-content: center; margin: 22px 0; }
+.foot .try { margin: 34px auto 0; padding-top: 28px; border-top: 1px solid rgba(251, 239, 200, .18); max-width: 720px; }
+.foot .try-label { display: block; font: 600 12px/1 var(--f-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.foot .try-url { display: inline-block; font: 600 clamp(18px, 4.2vw, 30px)/1.3 var(--f-sans); color: var(--cream); text-decoration: none; letter-spacing: .01em; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+.foot .try-url:hover { text-decoration: underline; text-underline-offset: 6px; }
 
 /* ---------- slots still to fill: dashed, clearly marked ---------- */
 .todo {

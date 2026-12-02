@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>节气钟 Solar Term Clock · Project</title>
+<meta name="description" content="Research, ideas, process and reflection behind 节气钟 Solar Term Clock, a 24-hour clock where every hour is one of the 24 Chinese solar terms.">
+<meta name="theme-color" content="#1b2340">
+<link rel="icon" href="assets/icons/icon-v2.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/icon-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500;600;700&amp;family=Ma+Shan+Zheng&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="节气钟 Solar Term Clock, back to top">
+    <img src="assets/icons/icon-v2.png" alt="" width="28" height="28">
+    <b>节气钟</b><span>Solar Term Clock</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#question"><i>02</i><span>Question</span></a>
+    <a href="#research"><i>03</i><span>Research</span></a>
+    <a href="#ideas"><i>04</i><span>Ideas</span></a>
+    <a href="#process"><i>05</i><span>Process</span></a>
+    <a href="#app"><i>06</i><span>The app</span></a>
+    <a href="#reflection"><i>07</i><span>Reflection</span></a>
+  </nav>
+</header>
+
+<!-- 01 · HERO ======================================================= -->
+<section class="hero" id="top">
+  <svg class="stars" id="stars" aria-hidden="true"></svg>
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow">DES 112 · Fall 2026 · Final project</div>
+      <div class="wordmark">
+        <img src="assets/icons/icon-v2-large.png" alt="Solar Term Clock app icon" width="92" height="92">
+        <span class="zh-mark" lang="zh">节气钟</span>
+      </div>
+      <p class="en-mark">Solar Term Clock</p>
+      <p class="pitch">A 24-hour clock where every hour is one of China’s 24 solar terms, so a single day turns like a whole year, and time feels like a season to live in instead of money to spend.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://des112-f26.github.io/solar-term-clock/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Open the live demo
+        </a>
+        <a class="btn ghost" href="https://github.com/des112-f26/solar-term-clock" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          GitHub repo
+        </a>
+      </div>
+      <p class="byline">Designed by XiaoFeng Liang</p>
+    </div>
+    <div>
+      <div class="dial-wrap"><svg id="dial" viewBox="-260 -260 520 520" role="img" aria-label="The 24 solar terms arranged around a 24-hour dial, with the current hour highlighted"></svg></div>
+      <p class="dial-now" id="dial-now"></p>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#question">Scroll ↓</a>
+</section>
+
+<main>
+
+<!-- 02 · THE QUESTION ================================================= -->
+<section class="sec" id="question" style="--accent:#5E9A4C; --tint:#DDEDB8">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">02</div>
+      <h2>The question</h2>
+    </div>
+    <p class="question rv">How do people and cultures understand and engage with time?</p>
+    <p class="lede rv">Today most of us live by a straight line: time is counted, measured against output and <em>spent</em>, and every hour we “waste” feels like falling behind. Older Chinese timekeeping saw time as a circle: the 24 solar terms tie each part of the year to what the land and people should be doing.</p>
+
+    <div class="contrast rv">
+      <div class="card">
+        <div class="big" lang="zh">线</div>
+        <div class="k">Linear time</div>
+        <p>Time as currency. Counted to the minute, judged by KPIs and productivity. It only goes forward, so every hour carries the fear of regret.</p>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="card">
+        <div class="big" lang="zh">环</div>
+        <div class="k">Cyclical time</div>
+        <p>Time as a season. 春生 · 夏长 · 秋收 · 冬藏: spring grows, summer flourishes, autumn harvests, winter stores. Each phase has its own job, including rest.</p>
+      </div>
+    </div>
+
+    <div class="audience rv">
+      <h3>My angle</h3>
+      <div>
+        <p class="lede" style="margin-bottom:.6em">Fold the year into a day. If each hour carries one solar term, a single day gets seasons: a spring for starting, a summer for doing, an autumn for gathering in, a winter for rest.</p>
+        <p>The clock doesn’t ask how much you got done. It asks what this part of the day is for.</p>
+      </div>
+      <h3>Who it’s for</h3>
+      <div>
+        <p>Students and young workers who feel time is “like gold and money” and are anxious about wasting it. I heard this in four of my five interviews. They don’t need another productivity tracker. They need a gentler way to see the shape of their day, and permission for some of it to be slow.</p>
+        <span class="pill">Students</span><span class="pill">Early-career workers</span><span class="pill">People curious about Chinese culture</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · RESEARCH ===================================================== -->
+<section class="sec" id="research" style="--accent:#367F7A; --tint:#C6E6DE">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">03</div>
+      <h2>Research</h2>
+    </div>
+    <p class="lede rv">I interviewed five peers my own age (19 and 20), one Japanese and four Chinese, about how time works in their culture and their daily lives, collected examples of how cultures keep time, and gathered images on Are.na.</p>
+
+    <div class="sub">Five interviews</div>
+    <div class="ask rv">
+      <div class="k">The question I asked everyone</div>
+      <p>“Based on what you know and your cultural background, what do you think is the meaning of time? What does time mean to you? It can be based on your own experience, or something you’ve noticed in other people.”</p>
+    </div>
+    <div class="interviews">
+
+      <article class="iv rv">
+        <div class="who">
+          <div class="n">01</div>
+          <div class="t">Time in Japanese culture</div>
+          <p class="muted" style="font-size:14px">Japanese, age 20</p>
+        </div>
+        <div>
+          <h4>What they said</h4>
+          <blockquote class="long">
+            <p>“For Japanese culture, I’d say time is viewed in terms of maximizing efficiency.”</p>
+            <p>“Trains are never late because it’s important that everyone is on schedule whether it’s for work or school.”</p>
+            <p>“When it comes to overtime, there is a different approach because time shows you’re a dedicated member of society. The more time you put into something, it shows you are a hard worker.”</p>
+            <p>“There’s also something called ‘Kikubari.’ It roughly translates to fulfilling needs before they are spoken.”</p>
+          </blockquote>
+        </div>
+        <div>
+          <h4>What I learned</h4>
+          <ul>
+            <li>Trains run to the minute, every 2–5 minutes; a delay is a few seconds. Being on time is a shared duty.</li>
+            <li>Staying late signals dedication, so leaving early comes with guilt.</li>
+            <li><b>Kikubari (気配り)</b>: meeting a need before it’s spoken. Efficiency can be a form of care.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="iv rv">
+        <div class="who">
+          <div class="n">02</div>
+          <div class="t">Time in young people’s culture</div>
+          <p class="muted" style="font-size:14px">Chinese, age 19</p>
+        </div>
+        <div>
+          <h4>What they said</h4>
+          <blockquote>“Time cannot be defined because everyone spends their time in different ways.”</blockquote>
+        </div>
+        <div>
+          <h4>What I learned</h4>
+          <ul>
+            <li>Time is spent like money, on family, work, friends and keeping relationships.</li>
+            <li>How time feels depends on mood and today’s plans. There’s no single fixed way to see it.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="iv rv">
+        <div class="who">
+          <div class="n">03</div>
+          <div class="t">Time in young people’s culture</div>
+          <p class="muted" style="font-size:14px">Chinese, age 19</p>
+        </div>
+        <div>
+          <h4>What they said</h4>
+          <blockquote>“Time is like gold and money and you can’t waste it.”</blockquote>
+        </div>
+        <div>
+          <h4>What I learned</h4>
+          <ul>
+            <li>What counts is how much you got done, not how long you spent.</li>
+            <li>Social media time is felt as waste, and that carries guilt.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="iv rv">
+        <div class="who">
+          <div class="n">04</div>
+          <div class="t">Time in young people’s culture</div>
+          <p class="muted" style="font-size:14px">Chinese, age 19</p>
+        </div>
+        <div>
+          <h4>What they said</h4>
+          <blockquote>“Time is a dimension, only going forward and can’t go back.”</blockquote>
+        </div>
+        <div>
+          <h4>What I learned</h4>
+          <ul>
+            <li>Used well, time gets you what you want. Used badly, it ends in regret.</li>
+            <li>Their advice: think about what you actually need before spending time on it.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="iv rv">
+        <div class="who">
+          <div class="n">05</div>
+          <div class="t">Time in Chinese culture</div>
+          <p class="muted" style="font-size:14px">Chinese, age 20</p>
+        </div>
+        <div>
+          <h4>What they said</h4>
+          <blockquote class="long">
+            <p>“In classical China, time is a cycle of harmony between heaven and man.”</p>
+            <p>“In this traditional culture, humans are observers and symbiotes of time, and time provides a sense of order that makes people feel at ease.”</p>
+            <p>“However, with the Industrial Revolution and the comprehensive reconstruction of the capitalist economic system, this warm cycle of time has been replaced by highly alienated, linear time.”</p>
+            <p>“Reclaiming the ‘slow time’ that belongs to the narrative of human life is a cultural proposition that each of us must face in the 21st century.”</p>
+          </blockquote>
+        </div>
+        <div>
+          <h4>What I learned</h4>
+          <ul>
+            <li>The Han dynasty’s Taichu calendar wrote the 24 solar terms into the official calendar. Time followed the Big Dipper, the seasons, and the first thunder that wakes the insects.</li>
+            <li>The industrial, KPI-driven economy replaced that cycle with linear, measurable, sold time.</li>
+            <li>Young people are caught between “involution” anxiety and longing to relax. Slow time has become a luxury.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <div class="sub">What the interviews told me</div>
+    <div class="cols-3 insights">
+      <div class="card rv"><h3>Time feels like money</h3><p>Three young interviewees described time as something you spend, waste or regret. The pressure is about output, not experience.</p></div>
+      <div class="card rv"><h3>Shared rhythm helps</h3><p>In Japan, punctual trains and kikubari make time a shared, predictable rhythm. People trust a schedule they all keep together.</p></div>
+      <div class="card rv"><h3>Cycles feel kinder</h3><p>The solar terms give every phase a purpose, rest included. A cycle always comes back around. A line just runs out.</p></div>
+    </div>
+
+    <div class="sub">Five examples of cultural time</div>
+    <div class="examples">
+      <div class="ex rv"><a href="assets/examples/solar-terms-chart.png" target="_blank" rel="noopener"><img class="ex-img contain" src="assets/examples/solar-terms-chart.png" alt="A round chart of the 24 solar terms in four seasonal colors, each with its approximate Gregorian date, with the solstices and equinoxes marked"></a><h4>24 solar terms (<span lang="zh">二十四节气</span>)</h4><p>A year cut into 24 periods by the sun’s position, each about 15 days long and named for weather or farm work.</p><p class="credit">Chart: Imperial Harvest</p><div class="where">China</div></div>
+      <div class="ex rv"><img class="ex-img" src="assets/examples/sundial.png" alt="A tilted round stone sundial with a metal pointer through its center, against a blue sky and a red palace wall"><h4>Sundial (<span lang="zh">日晷</span>)</h4><p>A stone disc tilted toward the sky, with a pointer through its center. Its shadow moves across the face, so the hour is read straight from the sun.</p><div class="where">China</div></div>
+      <div class="ex rv"><a href="assets/examples/zodiac-wheel.png" target="_blank" rel="noopener"><img class="ex-img contain" src="assets/examples/zodiac-wheel.png" alt="A black-and-white wheel of the twelve zodiac animals, each with its list of years, around a yin-yang symbol"></a><h4>The 12-year zodiac (<span lang="zh">12 生肖</span>)</h4><p>Years come back around in a cycle of twelve animals, from Rat to Pig. Your birth year gives you an animal, so even a lifetime is counted in circles.</p><div class="where">China</div></div>
+      <div class="ex rv"><img class="ex-img contain" src="assets/examples/shichen.png" alt="A round chart titled 十二時辰對照表 dividing the day into twelve colored two-hour wedges, from 子 to 亥, each with its hours and an everyday name"><h4>The 12 double-hours (<span lang="zh">十二时辰</span>)</h4><p>The traditional day splits into twelve two-hour periods named after the Earthly Branches, from 子时 at midnight onward. Each also has an everyday name from the sun and daily life, like 日出 (sunrise) and 食时 (mealtime).</p><div class="where">China</div></div>
+      <div class="ex rv"><a href="assets/examples/calendar-wheel.png" target="_blank" rel="noopener"><img class="ex-img contain" src="assets/examples/calendar-wheel.png" alt="The Taichu Calendar as a black-and-white diagram of concentric rings labeled with the solar terms, months, Earthly Branches and trigrams around a yin-yang symbol"></a><h4>The Taichu Calendar (<span lang="zh">太初历</span>)</h4><p>The Han dynasty calendar of 104 BCE, the first to write the 24 solar terms into the official calendar. Its rings line up the solar terms, the twelve months and the Earthly Branches with the trigrams and directions around a yin-yang center.</p><div class="where">China</div></div>
+    </div>
+
+    <div class="sub">Are.na</div>
+    <div class="arena-cta rv">
+      <div>
+        <h3>The full Are.na board</h3>
+        <p>Every image I collected, with sources. These first four are the ones I gave the AI as visual references for the final version.</p>
+      </div>
+      <a class="btn" href="https://www.are.na/ui-ux-uc-davis-v4s7pns60my/research-of-time-xiaofeng" target="_blank" rel="noopener">Open the board on Are.na ↗</a>
+    </div>
+
+    <!-- Each theme: up to 4 images. Put files in assets/arena/ and replace each slot div with
+         <img src="assets/arena/your-file.jpg" alt="what it shows">  -->
+    <div class="theme rv" id="research-refs">
+      <div class="gallery four">
+        <figure><a href="https://www.are.na/block/53159896" target="_blank" rel="noopener"><img loading="lazy" src="https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1MzE1OTg5Ni9vcmlnaW5hbF9mMDcxODBhNDEyNzMwMjM3YmZmNzg5ZmY0NTAxYmQ3My5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjYwMCwiaGVpZ2h0Ijo2MDAsImZpdCI6Imluc2lkZSIsIndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZX0sIndlYnAiOnsicXVhbGl0eSI6NzV9LCJqcGVnIjp7InF1YWxpdHkiOjc1fSwicm90YXRlIjpudWxsfX0=" alt="Small round solar-term icons arranged in a ring around the words 廿四節氣"></a><figcaption><span class="tag">The 24 solar terms</span>廿四節氣: one small round picture per term, set in a ring. The closest reference for the clock’s term badges.</figcaption></figure>
+        <figure><a href="https://www.are.na/block/52932027" target="_blank" rel="noopener"><img loading="lazy" src="https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1MjkzMjAyNy9vcmlnaW5hbF9kOWU0ZGE5ZTAxZmI0NmQzNTc2N2FiMzA0MmE4ZTZhMy5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjYwMCwiaGVpZ2h0Ijo2MDAsImZpdCI6Imluc2lkZSIsIndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZX0sIndlYnAiOnsicXVhbGl0eSI6NzV9LCJqcGVnIjp7InF1YWxpdHkiOjc1fSwicm90YXRlIjpudWxsfX0=" alt="A pocket watch with a blue star-map dial"></a><figcaption><span class="tag">The night sky</span>A star-sky pocket watch: constellations on the dial, the night sky as a clock face. A reference for the final version’s starry background.</figcaption></figure>
+        <figure><a href="https://www.are.na/block/52919202" target="_blank" rel="noopener"><img loading="lazy" src="https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1MjkxOTIwMi9vcmlnaW5hbF84MDZhNzU5MGE3Yzg1NmNkZDhiNDgxNGNkNjhiY2I2OC53ZWJwIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo2MDAsImhlaWdodCI6NjAwLCJmaXQiOiJpbnNpZGUiLCJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWV9LCJ3ZWJwIjp7InF1YWxpdHkiOjc1fSwianBlZyI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbH19" alt="A wheel of 24 colorful seasonal illustrations"></a><figcaption><span class="tag">The 24 solar terms</span>A 24 solar terms ring: each wedge gets its own color and scene. A reference for the dial’s illustrated wedges.</figcaption></figure>
+        <figure><a href="https://www.are.na/block/27943946" target="_blank" rel="noopener"><img loading="lazy" src="https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIyNzk0Mzk0Ni9vcmlnaW5hbF9mN2RmMTUyMWFkMjAzNjQyM2RmMGI3MjI1NTIxYzExOC5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjYwMCwiaGVpZ2h0Ijo2MDAsImZpdCI6Imluc2lkZSIsIndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZX0sIndlYnAiOnsicXVhbGl0eSI6NzV9LCJqcGVnIjp7InF1YWxpdHkiOjc1fSwicm90YXRlIjpudWxsfX0=" alt="A grid of illustrated posters, one for each solar term"></a><figcaption><span class="tag">The 24 solar terms</span>A poster series, one per solar term: a palette that shifts with the seasons. A reference for each term’s colors.</figcaption></figure>
+      </div>
+    </div>
+    <p class="muted rv" style="font-size:14px">Every image links to its Are.na block. All 13 are on the <a href="https://www.are.na/ui-ux-uc-davis-v4s7pns60my/research-of-time-xiaofeng" target="_blank" rel="noopener">full board</a>.</p>
+  </div>
+</section>
+
+<!-- 04 · IDEAS ======================================================== -->
+<section class="sec" id="ideas" style="--accent:#C0922A; --tint:#F5E6AA">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">04</div>
+      <h2>Ideas</h2>
+    </div>
+    <p class="lede rv">Five ideas, each written as a four-sentence sketch before anything was designed.</p>
+
+    <div class="ideas">
+      <article class="idea chosen rv">
+        <span class="badge">Chosen</span>
+        <div>
+          <div class="n">IDEA 1</div>
+          <h3>Solar Term Clock</h3>
+          <ol>
+            <li>A big clock that shows the 24 solar terms.</li>
+            <li>It has useful functions, like making a daily schedule.</li>
+            <li>You can switch the language.</li>
+            <li>The background changes as the time changes.</li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="idea rv"><div class="n">IDEA 2</div><h3>12 Double-Hour Clock</h3><ol>
+        <li>A big clock that shows the 12 double-hours (<span lang="zh">十二时辰</span>).</li>
+        <li>It has a function for making a schedule.</li>
+        <li>It tracks how much time you spend on something.</li>
+        <li>You can set an alarm.</li>
+      </ol></article>
+      <article class="idea rv"><div class="n">IDEA 3</div><h3>Double-Hour Journal</h3><ol>
+        <li>A big clock that shows the 12 double-hours (<span lang="zh">十二时辰</span>).</li>
+        <li>You can write down what you did today, like a journal.</li>
+        <li>You can set an alarm.</li>
+        <li>A page with only music and a night sky, for relaxing.</li>
+      </ol></article>
+      <article class="idea rv"><div class="n">IDEA 4</div><h3>Zodiac Year Clock</h3><ol>
+        <li>A big clock with the 12 zodiac animals (<span lang="zh">12 生肖</span>).</li>
+        <li>It saves images for each year.</li>
+        <li>A page to record what you did this year.</li>
+        <li>A Friends page.</li>
+      </ol></article>
+      <article class="idea rv"><div class="n">IDEA 5</div><h3>Zodiac Calendar</h3><ol>
+        <li>A big clock that combines the 12 double-hours and the 12 zodiac animals.</li>
+        <li>A page with a calendar for this year.</li>
+        <li>A page to look up other years.</li>
+        <li>You can check your fortune for this year or next year.</li>
+      </ol></article>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · PROCESS ====================================================== -->
+<section class="sec" id="process" style="--accent:#DD7743; --tint:#FFDCBC">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">05</div>
+      <h2>Process: designing by writing</h2>
+    </div>
+    <p class="lede rv">I designed the app by writing. Each version came from a prompt, and each prompt came from what the last version got wrong.</p>
+
+    <!-- Copy one .step per version. Put screenshots in assets/process/. -->
+    <div class="timeline">
+      <div class="step rv">
+        <div class="dot">1</div>
+        <div class="body">
+          <div>
+            <h4>Prompt 1: the whole idea in one paragraph</h4>
+            <div class="prompt">An interface that shows a big clock, but it should have 24 numbers, and each one represents each Chinese solar term, make a short explain next to each solar term at the front page such as start of spring- all thing revive, the explain should say the thing usually do in a day, separate English and Chinese as two version and add a switch language option at the top right. And each solar term should have a different color that can represent it, also the color of background would change by the daily time change. And at the bottom of the clock, it should have different words shown in different time periods, such as at 5pm, it would write “The sun sets and we rest, today we have gained something.” And at the bottom of the interface, it should have two buttons, when you click the first one, it will guide you to a daily schedule also organized as 24 chinese solar terms, each hour represents one solar term, and you can edit the thing you want to do, and another buttons would guide you to the friend page, you can look on your friend’s status on this app.</div>
+            <h4>What it set up</h4>
+            <p>The core of the app: a 24-hour dial with one solar term per hour, a color for each term, a background that follows the time of day, a line of words for each part of the day, English and Chinese versions, and the Daily Schedule and Friends pages. All of these are still in the final app.</p>
+            <h4>What was wrong</h4>
+            <p>Five classmates critiqued this version. The dial was crowded, the current hour was hard to find, contrast was low, the background was flat, and the English was too wordy. Their feedback became prompt 2.</p>
+          </div>
+          <div class="shot"><a href="assets/process/v1.png" target="_blank" rel="noopener"><img class="tall" src="assets/process/v1.png" alt="Version 1: a flat orange screen with a ring of 24 numbered term dots, a red center showing Hour 17 Major Heat, a phrase about sunset, and Daily Schedule and Friends buttons"></a><p class="muted" style="font-size:13.5px; margin-top:8px">Version 1, 5 pm (Major Heat).</p></div>
+        </div>
+      </div>
+      <div class="step rv">
+        <div class="dot">2</div>
+        <div class="body">
+          <div>
+            <h4>Prompt 2: my classmates’ critique, pasted in as-is</h4>
+            <div class="prompt">Jean’s feedback:
+ideas can consider?
+• Daily Rituals(今日适宜？)
+• shichen(时辰) eg. 子时，丑时..
+• love your interaction or shareable between friends(maybe develop further)
+
+Melody’s feedback:
+• Decide on mobile or desktop
+• Figure out how to display all 24 points effectively without being too crowded or small
+  • Could separate them into groups
+• Maybe try using dropdowns to simplify
+• higher background color contrast?
+
+Payton’s feedback:
+• if making for a mobile app consider modifying the home screen to be more simple
+• the color scheme works, but there are so many individual colors that I feel like they can get lost in translation.
+
+Sharon’s feedback
+• It might improve contrast if you use a lighter background
+• Is there a way for someone using this app to know which time it is? It looks like you have 17 in a circle, but I didn’t see that at first. Maybe make the circle bigger and make the 17 bigger, as well?
+• What does it mean to “wave” to a friend? Do they get a notification that you “wave” to them? Is it like saying hi to them?
+
+Josefine’s feedback: the English version is too much words, the background would be better if have a gradient color</div>
+            <div class="shot" style="margin-top:22px"><a href="assets/process/v2.png" target="_blank" rel="noopener"><img class="tall" src="assets/process/v2.png" alt="Version 2 on a phone: a pink gradient screen with a ring of 24 colored segments in four seasons, an hour badge reading 18, the time 18:22, a Today card with dumplings, warm food and sleep in, and a bottom tab bar"></a><p class="muted" style="font-size:13.5px; margin-top:8px; text-align:center">Version 2, 6:22 pm (Start of Autumn).</p></div>
+          </div>
+          <div>
+            <h4>What it asked for</h4>
+            <ul class="asks">
+              <li><b>Make “now” obvious.</b> A bigger current hour, and a simpler home screen.</li>
+              <li><b>Tame the 24.</b> Group the terms so the dial isn’t crowded.</li>
+              <li><b>Fix the color.</b> More contrast, a gradient background, fewer competing colors.</li>
+              <li><b>Say less.</b> Shorter English text.</li>
+              <li><b>Pick a platform.</b> Phone or desktop.</li>
+              <li><b>Go deeper.</b> Daily rituals (今日宜), the 时辰 hours, a clearer way to connect with friends than a “wave”.</li>
+            </ul>
+            <h4>What version 2 changed</h4>
+            <ul class="asks">
+              <li><b>Phone first</b>, with a bottom tab bar: Clock, Schedule, Friends.</li>
+              <li><b>“Now” is unmissable:</b> a big hour badge on the ring, and the time in large type at the center.</li>
+              <li><b>The 24 are grouped</b> into four seasons around the dial: Winter at midnight, Spring at 6 am, Summer at noon, Autumn at 6 pm.</li>
+              <li><b>Softer gradient background</b> and shorter English (“Sunset. Today, we gained.”).</li>
+              <li><b>Daily rituals arrive:</b> a “Today” card with what suits the day, like dumplings, warm food, sleeping in.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="step rv">
+        <div class="dot">3</div>
+        <div class="body full">
+          <div class="shot"><a href="assets/process/v3-final.webp" target="_blank" rel="noopener"><img class="wide" src="assets/process/v3-final.webp" alt="Final version on desktop, in Chinese: a night sky with gold constellations, a large dial of 24 watercolor wedges each with a term name and icon, a brush-shaped hand, a center card reading 立冬, 00 时 00:20, and the line 夜深人静，万物安眠"></a><p class="muted" style="font-size:13.5px; margin-top:8px">Final version, desktop layout in Chinese, 00:20 (立冬, Start of Winter).</p></div>
+          <div class="cols-2" style="gap:28px">
+            <div>
+              <h4>Prompt 3: back to the first prototype</h4>
+              <div class="prompt">I got feedback from my teacher said the first prototype is good, so go back to the first prototype and work on it and make it as desktop version.</div>
+              <h4>Plus four visual references</h4>
+              <p style="margin-bottom:10px">With this prompt I gave the AI the first four images from my Are.na board, to guide the final look.</p>
+              <a class="refs" href="#research-refs" aria-label="See the four reference images in the Research section">
+                <img src="https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1MzE1OTg5Ni9vcmlnaW5hbF9mMDcxODBhNDEyNzMwMjM3YmZmNzg5ZmY0NTAxYmQ3My5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjYwMCwiaGVpZ2h0Ijo2MDAsImZpdCI6Imluc2lkZSIsIndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZX0sIndlYnAiOnsicXVhbGl0eSI6NzV9LCJqcGVnIjp7InF1YWxpdHkiOjc1fSwicm90YXRlIjpudWxsfX0=" alt="" loading="lazy">
+                <img src="https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1MjkzMjAyNy9vcmlnaW5hbF9kOWU0ZGE5ZTAxZmI0NmQzNTc2N2FiMzA0MmE4ZTZhMy5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjYwMCwiaGVpZ2h0Ijo2MDAsImZpdCI6Imluc2lkZSIsIndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZX0sIndlYnAiOnsicXVhbGl0eSI6NzV9LCJqcGVnIjp7InF1YWxpdHkiOjc1fSwicm90YXRlIjpudWxsfX0=" alt="" loading="lazy">
+                <img src="https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1MjkxOTIwMi9vcmlnaW5hbF84MDZhNzU5MGE3Yzg1NmNkZDhiNDgxNGNkNjhiY2I2OC53ZWJwIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo2MDAsImhlaWdodCI6NjAwLCJmaXQiOiJpbnNpZGUiLCJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWV9LCJ3ZWJwIjp7InF1YWxpdHkiOjc1fSwianBlZyI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbH19" alt="" loading="lazy">
+                <img src="https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIyNzk0Mzk0Ni9vcmlnaW5hbF9mN2RmMTUyMWFkMjAzNjQyM2RmMGI3MjI1NTIxYzExOC5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjYwMCwiaGVpZ2h0Ijo2MDAsImZpdCI6Imluc2lkZSIsIndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZX0sIndlYnAiOnsicXVhbGl0eSI6NzV9LCJqcGVnIjp7InF1YWxpdHkiOjc1fSwicm90YXRlIjpudWxsfX0=" alt="" loading="lazy">
+              </a>
+              <h4>Why the turn</h4>
+              <p>My teacher thought the first prototype was the stronger direction. So instead of continuing from version 2, I went back to it, one big clock with the 24 terms around it, and developed it into a desktop version.</p>
+            </div>
+            <div>
+              <h4>What the final version changed</h4>
+              <ul class="asks">
+                <li><b>Each term became a picture.</b> 24 watercolor wedges, each with its own color, name and small icon, instead of version 1’s numbered dots.</li>
+                <li><b>A real sky.</b> The background is a night sky with constellations, and it shifts with the time of day.</li>
+                <li><b>Ink-brush hands</b> and a calm center card: “24 Solar Terms”, the current term, the hour and the time.</li>
+                <li><b>The words became the focus:</b> one large line for the moment, like <span lang="zh">“夜深人静，万物安眠。”</span> (“Deep in the night, all things rest in quiet.”)</li>
+                <li><b>Desktop has its own layout:</b> the dial on the left, words and buttons on the right.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="step rv">
+        <div class="dot">4</div>
+        <div class="body">
+          <div>
+            <h4>Icon: three explorations in Figma</h4>
+            <p>A classic clock face, a dial cut into four seasonal colors, and a dial set in a sky that fades from day to night.</p>
+            <h4>What changed</h4>
+            <p>I chose the third. The first two each show one moment. The third shows the change of a whole day, both in the sky behind it and in the colors of the clock.</p>
+          </div>
+          <div class="shot" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; align-content:center">
+            <img src="assets/icons/explore-1-clock.png" alt="Exploration 1: a cream clock face on navy with star paths" style="aspect-ratio:1; border-radius:22%">
+            <img src="assets/icons/explore-2-wedges.png" alt="Exploration 2: a dial in four seasonal colors on navy" style="aspect-ratio:1; border-radius:22%">
+            <img src="assets/icons/explore-3-sky.png" alt="Exploration 3, chosen: a dial in a day-to-night gradient sky" style="aspect-ratio:1; border-radius:22%; outline:3px solid var(--accent); outline-offset:3px">
+          </div>
+        </div>
+      </div>
+      <div class="step rv">
+        <div class="dot">5</div>
+        <div class="body">
+          <div>
+            <h4>Shipped</h4>
+            <p>Published as a static website on GitHub Pages, with phone, tablet and desktop layouts, English and Chinese, and installable to the home screen.</p>
+          </div>
+          <div>
+            <span class="pill">Phone · Tablet · Desktop</span><span class="pill">中文 / English</span><span class="pill">Installable</span><span class="pill">24 term melodies</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · THE APP ====================================================== -->
+<section class="sec" id="app" style="--accent:#B4592B; --tint:#F4CDA4">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">06</div>
+      <h2>The app</h2>
+    </div>
+
+    <div class="rv" style="margin-bottom:56px">
+      <div class="video"><video src="media/demo.mp4" controls playsinline preload="metadata" aria-label="Screen recording of the Solar Term Clock, 1 minute 27 seconds"></video></div>
+      <p class="muted" style="font-size:14px; margin-top:10px">Screen recording, 1:27.</p>
+    </div>
+    <div class="rv">
+      <h3>Try it live</h3>
+      <p>Drag the hand to move through the day, or open the Daily Schedule and Friends pages.</p>
+      <div class="btns" style="margin-top:18px">
+        <a class="btn dark" href="https://des112-f26.github.io/solar-term-clock/" target="_blank" rel="noopener">Open the live demo ↗</a>
+        <a class="btn line" href="https://github.com/des112-f26/solar-term-clock" target="_blank" rel="noopener">View the code</a>
+      </div>
+    </div>
+
+    <div class="sub">Icon explorations</div>
+    <div class="explore three rv">
+      <figure><img src="assets/icons/explore-1-clock.png" alt="Exploration 1: a cream clock face on navy with star paths"><figcaption><b>1 · Clock face</b>A familiar clock under the stars. Shows one moment.</figcaption></figure>
+      <figure><img src="assets/icons/explore-2-wedges.png" alt="Exploration 2: a dial in four seasonal colors on navy"><figcaption><b>2 · Seasons</b>Four season colors around a compass hand.</figcaption></figure>
+      <figure class="final"><img src="assets/icons/explore-3-sky.png" alt="Exploration 3, chosen: a dial in a day-to-night gradient sky"><figcaption><b>3 · Day to night (final)</b>Shows the change of a whole day, in the sky behind it and in the colors of the dial.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · REFLECTION =================================================== -->
+<section class="sec" id="reflection" style="--accent:#7462A3; --tint:#DED3EE">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">07</div>
+      <h2>Reflection and credits</h2>
+    </div>
+
+    <div class="cols-2 reflect">
+      <div class="card rv"><h3><span class="zh">收</span>What worked</h3><p>Designing with AI saved a lot of time in making an app and a website. I just gave all my ideas to the AI, and it designed them for me.</p></div>
+      <div class="card rv"><h3><span class="zh">缺</span>What didn’t</h3><p>Sometimes the outcome came out very different from what I had in mind. Then I still had to spend time communicating with the AI and keep prompting until it was right.</p></div>
+      <div class="card rv"><h3><span class="zh">续</span>What I’d do next</h3><p>I would still use AI in the future, but not for everything. I would first make a very basic sketch in Figma, then let AI help make it look good based on the information I give it.</p></div>
+      <div class="card rv"><h3><span class="zh">智</span>How I used AI</h3><p>I see AI as just a tool, like Figma, Photoshop or Rhino. You still need your own ideas first, then use the tool to achieve them. For this project, including this website, I used Claude.</p></div>
+    </div>
+
+    <div class="sub">Links and credits</div>
+    <div class="credits rv">
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="https://des112-f26.github.io/solar-term-clock/" target="_blank" rel="noopener">Live demo ↗</a></li>
+          <li><a href="https://github.com/des112-f26/solar-term-clock" target="_blank" rel="noopener">GitHub repo ↗</a></li>
+          <li><a href="https://www.are.na/ui-ux-uc-davis-v4s7pns60my/research-of-time-xiaofeng" target="_blank" rel="noopener">Are.na board: Research of Time ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Thanks</h4>
+        <ul>
+          <li>My interviewees, for their time:</li>
+          <li>Kailee Tomita-Yee</li>
+          <li>Peilin Zhang</li>
+          <li>Jun Guan</li>
+          <li>Nicole Chen</li>
+          <li>Yuan Luo</li>
+          <li style="margin-top:14px">Instructor: Omar Mohammad</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Type and tools</h4>
+        <ul>
+          <li>Ma Shan Zheng, Noto Serif SC, Cormorant Garamond, Inter (Google Fonts)</li>
+          <li>Made with Claude</li>
+          <li>Hosted on GitHub Pages</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <span class="zh-mark" lang="zh">节气钟</span>
+  A day like a year, one term each hour.
+  <div class="btns">
+    <a class="btn primary" href="https://des112-f26.github.io/solar-term-clock/" target="_blank" rel="noopener">Live demo</a>
+    <a class="btn ghost" href="https://github.com/des112-f26/solar-term-clock" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn ghost" href="https://www.are.na/ui-ux-uc-davis-v4s7pns60my/research-of-time-xiaofeng" target="_blank" rel="noopener">Are.na</a>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
